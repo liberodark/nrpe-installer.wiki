@@ -1,4 +1,4 @@
-Fonctionality :
+# Fonctionality :
 
 ```
 ./check_logs 
@@ -9,11 +9,11 @@ Fonctionality :
 -path "folder destination"
 -time "define time for backup"
 -lock "for create lock file"
-next ...
+-check "check sha256 integrity"
+next TBD
 ```
 
-Exemple :
-
+# Exemple :
 
 Compress and Backup logs
 ```
@@ -45,7 +45,7 @@ Decrypt specific encrypted log
 ./check_logs -decrypt linux -path /home/pc/logs/xorg.0-2019-07-09-15-30-38.log.xz.aes
 ```
 
-For Centos 7 need to install : 
+# For Centos 7 need to install : 
 
 https://centos.pkgs.org/7/okey-x86_64/crypto-policies-20170816-1.git2618a6c.el7.noarch.rpm.html
 
