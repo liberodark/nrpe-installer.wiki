@@ -63,4 +63,6 @@ sudo rm /usr/lib64/libssl.so
 sudo ln -s /usr/lib64/libssl.so.1.1.0i /usr/lib64/libssl.so
 ```
 
+Other solution : https://linuxscriptshub.com/update-openssl-1-1-0-centos-6-9-7-0/
+
 After this now plugin work and you have possibility to compile from source.
