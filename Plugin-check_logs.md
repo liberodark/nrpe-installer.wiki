@@ -94,7 +94,7 @@ Compress and Backup specific log
 
 Encrypt / Compress and Backup specific log
 ```
-./check_logs -encrypt linux -log /var/log/xorg.log -path /home/pc/logs/
+./check_logs -encrypt linux -in /var/log/xorg.log -out-path /home/pc/logs
 ```
 
 Decrypt encrypted logs folder
