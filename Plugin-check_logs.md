@@ -2,7 +2,8 @@
 
 ```
 ./check_logs 
-Usage: ./check_logs [-lock <lock_file> [-cron <cron_spec>]] <action> <path_spec> [<options>] [-then <action> <path_spec> [<options>] ...]
+Usage: ./check_logs [-lock <lock_file> [-cron <cron_spec>]] <action> <path_spec>
+[<options>] [-then <action> <path_spec> [<options>] ...]
 
 Global options:
     -lock <lock_file>        Avoid concurrent execution by locking <lock_file>
