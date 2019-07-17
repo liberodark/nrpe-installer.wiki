@@ -102,24 +102,44 @@ Encrypt / Compress and Backup specific log
 ./check_logs -encrypt linux -in /var/log/xorg.log -out-path /home/pc/logs
 ```
 
-Decrypt encrypted logs folder and remove logs 
+Decrypt encrypted logs folder and remove logs in same folder
 ```
 ./check_logs -decrypt linux -in-path /home/pc/logs/
 ```
 
-Decrypt specific encrypted log and remove log
+Decrypt specific encrypted log and remove log in same folder
 ```
-./check_logs -decrypt linux -in /home/pc/logs/mylog.xz.aes -out-path /home/pc/logs/
+./check_logs -decrypt linux -in /home/pc/logs/mylog.xz.aes
 ```
 
-Decrypt encrypted logs folder and keep logs 
+Decrypt encrypted logs folder and keep logs in same folder
 ```
 ./check_logs -keep -decrypt linux -in-path /home/pc/logs/
 ```
 
-Decrypt specific encrypted log and keep log
+Decrypt specific encrypted log and keep log in same folder
 ```
-./check_logs -keep -decrypt linux -in /home/pc/logs/mylog.xz.aes -out-path /home/pc/logs/
+./check_logs -keep -decrypt linux -in /home/pc/logs/mylog.xz.aes
+```
+
+Decrypt encrypted logs folder and remove logs in other folder
+```
+./check_logs -decrypt linux -in-path /home/pc/logs/ -out-path /home/pc/read/
+```
+
+Decrypt specific encrypted log and remove log in other folder
+```
+./check_logs -decrypt linux -in /home/pc/logs/mylog.xz.aes -out-path /home/pc/read/
+```
+
+Decrypt encrypted logs folder and keep logs in other folder
+```
+./check_logs -keep -decrypt linux -in-path /home/pc/logs/ -out-path /home/pc/read/
+```
+
+Decrypt specific encrypted log and keep log in other folder
+```
+./check_logs -keep -decrypt linux -in /home/pc/logs/mylog.xz.aes -out-path /home/pc/read/
 ```
 
 Check sha256 for a logs in folder
