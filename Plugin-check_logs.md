@@ -2,15 +2,76 @@
 
 ```
 ./check_logs 
+Usage: ./check_logs [-lock <lock_file> [-cron <cron_spec>]] <action> <path_spec> [<options>] [-then <action> <path_spec> [<options>] ...]
 
--encrypt "for encrypt"
--decrypt "for decrypt"
--log "log location"
--path "folder destination"
--time "define time for backup"
--lock "for create lock file"
--check "check sha256 integrity"
-next TBD
+Global options:
+    -lock <lock_file>        Avoid concurrent execution by locking <lock_file>
+                             upon startup
+    -cron <cron_spec>        Abort execution if runned before the end of
+                             the current period
+                             Requires -lock
+                             Refer to the <cron_spec> section
+
+<action>: Must be exactly one of the following:
+    -encrypt <password>      Compress, encrypt and produce a hash
+    -decrypt <password>      Check the hash, decrypt and extract
+    -compress                Compress
+    -extract                 Extract
+    -check                   Check the hash
+    -clean <duration>        Remove files older than <duration>
+                             Refer to the <duration> section
+
+<path_spec>: Can be a combination of the following:
+    -in-path <dir>           The input directory
+    -in <file>               The input file
+    -out-path <dir>          The output directory
+    -out <file>              The output file
+If -in-path is specified then -out cannot be specified
+Refer to the "Available <action> and <path_spec> combinations" section
+
+<options>:
+    -keep                    Do not remove input files
+    -threads <count>         Set the thread count available for compression
+
+<duration>: The result of concatenation of one or more of the following:
+    <n>h                     Hour count
+    <n>d                     Day count
+    <n>m                     Month count
+    <n>y                     Year count
+The resulting <duration> is the sum of all individual durations
+(e.g. 3m1d1h2h is 3 months + 1 day + 3 hours)
+
+<cron_spec>: Simplified cron expression, must be one of the following:
+    <M> <H> <d> <m>          Any of them can be either a number, * or */<n>, with:
+                                 <M>: Minute [0-59]
+                                 <H>: Hour [0-23]
+                                 <d>: Day of the month [1-31]
+                                 <m>: Month [1-12]
+    @hourly                  Same as 0 * * *
+    @daily                   Same as 0 0 * *
+    @midnight                Same as @daily
+    @monthly                 Same as 0 0 1 *
+    @annually                Same as 0 0 1 1
+    @yearly                  Same as @annually
+
+Available <action> and <path_spec> combinations:
+    -encrypt <password> -in-path <dir> [-out-path <dir>]
+    -encrypt <password> -in <file> [-out-path <dir> | -out <file>]
+
+    -decrypt <password> -in-path <dir> [-out-path <dir>]
+    -decrypt <password> -in <file> [-out-path <dir> | -out <file>]
+
+    -compress -in-path <dir> [-out-path <dir>]
+    -compress -in <file> [-out-path <dir> | -out <file>]
+
+    -extract -in-path <dir> [-out-path <dir>]
+    -extract -in <file> [-out-path <dir> | -out <file>]
+
+    -check -in-path <dir>
+    -check -in <file>
+
+    -clean <duration> -in-path <dir>
+    -clean <duration> -in <file>
 ```
 
 # Exemple :
