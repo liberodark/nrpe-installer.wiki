@@ -79,7 +79,7 @@ Available <action> and <path_spec> combinations:
 
 Compress and Backup logs
 ```
-./check_logs -in-path /var/log/ -out-path /home/pc/logs/
+check_logs -compress -in-path /var/log/ -out-path /home/pc/logs/
 ```
 
 Encrypt / Compress and Backup logs
@@ -104,12 +104,12 @@ Decrypt encrypted logs folder
 
 Decrypt specific encrypted log
 ```
-./check_logs -decrypt linux -in /home/pc/logs/mylog.xz.aes -out /home/pc/logs/
+./check_logs -decrypt linux -in /home/pc/logs/mylog.xz.aes -out /home/pc/logs/mylog.xz.aes
 ```
 
 Check sha256 for a logs in folder
 ```
-./check_logs -check -path /home/pc/logs/
+./check_logs -check -in-path /home/pc/logs/
 ```
 
 Check sha256 for a specific log
