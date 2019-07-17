@@ -99,12 +99,12 @@ Encrypt / Compress and Backup specific log
 
 Decrypt encrypted logs folder
 ```
-./check_logs -decrypt linux -path /home/pc/logs/
+./check_logs -decrypt linux -in-path /home/pc/logs/
 ```
 
 Decrypt specific encrypted log
 ```
-./check_logs -decrypt linux -in /home/pc/logs/mylog.xz.aes -out /home/pc/logs/mylog.xz.aes
+./check_logs -decrypt linux -in /home/pc/logs/mylog.xz.aes -out-path /home/pc/logs/
 ```
 
 Check sha256 for a logs in folder
