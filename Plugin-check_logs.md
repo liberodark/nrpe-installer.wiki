@@ -42,7 +42,22 @@ Decrypt encrypted logs folder
 
 Decrypt specific encrypted log
 ```
-./check_logs -decrypt linux -path /home/pc/logs/xorg.0-2019-07-09-15-30-38.log.xz.aes
+./check_logs -decrypt linux -in /home/pc/logs/mylog.xz.aes -out /home/pc/logs/
+```
+
+Check sha256 for a logs in folder
+```
+./check_logs -check -path /home/pc/logs/
+```
+
+Check sha256 for a specific log
+```
+./check_logs -check -in /var/log/mylog.xz.aes
+```
+
+Check sha256 manualy
+```
+cat mylog.xz.aes | sha256sum -c mylog.xz.aes.sha
 ```
 
 # For Centos 7 need to install : 
