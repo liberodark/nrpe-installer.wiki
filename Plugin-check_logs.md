@@ -79,17 +79,17 @@ Available <action> and <path_spec> combinations:
 
 Compress and Backup logs
 ```
-./check_logs -log /var/log/ -path /home/pc/logs/
+./check_logs -in-path /var/log/ -out-path /home/pc/logs/
 ```
 
 Encrypt / Compress and Backup logs
 ```
-./check_logs -encrypt linux -log /var/log/ -path /home/pc/logs/
+./check_logs -encrypt linux -in-path /var/log/ -out-path /home/pc/logs/
 ```
 
 Compress and Backup specific log
 ```
-./check_logs -log /var/log/xorg.log -path /home/pc/logs/
+./check_logs -in /var/log/xorg.log -out-path /home/pc/logs/
 ```
 
 Encrypt / Compress and Backup specific log
