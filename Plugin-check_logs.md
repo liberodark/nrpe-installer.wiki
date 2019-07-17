@@ -77,6 +77,12 @@ Available <action> and <path_spec> combinations:
 
 # Exemple :
 
+Lock & Cron & Compress & Backup & Encrypt & Check & Clean logs
+```
+./check_logs -lock /save/file.lock -cron '@hourly' -encrypt linux -in-path /var/log/ -out-path /save/ -then -check -in-path /save/ -then -clean 1h -in-path /save/
+OK
+```
+
 Compress and Backup logs
 ```
 check_logs -compress -in-path /var/log/ -out-path /home/pc/logs/
