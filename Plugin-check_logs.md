@@ -89,7 +89,7 @@ Encrypt / Compress and Backup logs
 
 Compress and Backup specific log
 ```
-./check_logs -in /var/log/xorg.log -out-path /home/pc/logs/
+./check_logs -compress -in /var/log/xorg.log -out-path /home/pc/logs/
 ```
 
 Encrypt / Compress and Backup specific log
