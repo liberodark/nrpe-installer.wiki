@@ -157,6 +157,20 @@ check_logs -compress -in-path /var/log/ -out-path /home/pc/logs/
 cat mylog.xz.aes | sha256sum -c mylog.xz.aes.sha
 ```
 
+# Script Exemple : 
+
+```
+#!/bin/bash
+./check_logs -lock /Data/file.lock \
+             -encrypt mypassword \
+             -in-path /Data/ \
+             -out-path /Backup/ \
+             -then -check -in-path /Backup/ \
+             -then -clean 1y -in-path /Backup/
+
+systemctl restart rsyslog
+```
+
 # For Centos 7 need to install : 
 
 https://centos.pkgs.org/7/okey-x86_64/crypto-policies-20170816-1.git2618a6c.el7.noarch.rpm.html
