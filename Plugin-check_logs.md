@@ -161,7 +161,8 @@ cat mylog.xz.aes | sha256sum -c mylog.xz.aes.sha
 
 ```
 #!/bin/bash
-./check_logs -lock /Data/file.lock \
+./check_logs -threads 4 \
+             -lock /Data/file.lock \
              -encrypt mypassword \
              -in-path /Data/ \
              -out-path /Backup/ \
