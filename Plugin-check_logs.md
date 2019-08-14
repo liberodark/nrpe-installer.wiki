@@ -181,18 +181,33 @@ cat mylog.xz.aes | sha256sum -c mylog.xz.aes.sha256
 ./check_logs -move -keep -in-path /Data/ -out-path /Backup/
 ```
 
-# Script Exemple : 
+# Script Exemple "Backup in Folder": 
 
 ```
 #!/bin/bash
 ./check_logs -threads 4 \
-             -lock /Data/file.lock \
+             -lock /Backup/file.lock \
              -encrypt mypassword \
              -in-path /Data/ \
              -out-path /Backup/ \
              -then -check -in-path /Backup/ \
              -then -clean 1y -in-path /Backup/
-             -then -move /Backup/ -out-path /Backup-NAS/
+
+systemctl restart rsyslog
+```
+
+# Script Exemple "Backup & move on Folder" : 
+
+```
+#!/bin/bash
+./check_logs -threads 4 \
+             -lock /Backup/file.lock \
+             -encrypt mypassword \
+             -in-path /Data/ \
+             -out-path /Backup/ \
+             -then -check -in-path /Backup/ \
+             -then -move /Backup/ -out-path /Backup-NAS/ \
+             -then -clean 1y -in-path /Backup-NAS/
 
 systemctl restart rsyslog
 ```
