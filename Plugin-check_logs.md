@@ -240,3 +240,7 @@ After this now plugin work and you have possibility to compile from source.
 yum install -y xz-devel
 ```
 After this now plugin work and you have possibility to compile from source.
+
+# On Nagios - NRPE :
+
+This plugin need a root access for "/var/log" or correct access for work on logs with rsyslog.
