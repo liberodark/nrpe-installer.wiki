@@ -158,7 +158,27 @@ check_logs -compress -in-path /var/log/ -out-path /home/pc/logs/
 
 #### Check sha256 manualy
 ```
-cat mylog.xz.aes | sha256sum -c mylog.xz.aes.sha
+cat mylog.xz.aes | sha256sum -c mylog.xz.aes.sha256
+```
+
+#### Move one log "This option not move the folder only files"
+```
+./check_logs -move -in /Data/mylog.xz.aes -out-path /Backup/
+```
+
+#### Move logs "This option not move the folder only files"
+```
+./check_logs -move -in-path /Data/ -out-path /Backup/
+```
+
+#### Copy one log "This option not move the folder only files"
+```
+./check_logs -move -keep /Data/mylog.xz.aes -out-path /Backup/
+```
+
+#### Copy logs "This option not move the folder only files"
+```
+./check_logs -move -keep -in-path /Data/ -out-path /Backup/
 ```
 
 # Script Exemple : 
@@ -172,6 +192,7 @@ cat mylog.xz.aes | sha256sum -c mylog.xz.aes.sha
              -out-path /Backup/ \
              -then -check -in-path /Backup/ \
              -then -clean 1y -in-path /Backup/
+             -then -move /Backup/ -out-path /Backup-NAS/
 
 systemctl restart rsyslog
 ```
