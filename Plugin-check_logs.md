@@ -201,12 +201,12 @@ systemctl restart rsyslog
 ```
 #!/bin/bash
 ./check_logs -threads 4 \
-             -lock /Backup/file.lock \
+             -lock /Backup-NAS/file.lock \
              -encrypt mypassword \
              -in-path /Data/ \
              -out-path /Backup/ \
              -then -check -in-path /Backup/ \
-             -then -move /Backup/ -out-path /Backup-NAS/ \
+             -then -move -in-path /Backup/ -out-path /Backup-NAS/ \
              -then -clean 1y -in-path /Backup-NAS/
 
 systemctl restart rsyslog
