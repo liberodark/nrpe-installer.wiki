@@ -173,7 +173,7 @@ cat mylog.xz.aes | sha256sum -c mylog.xz.aes.sha256
 
 #### Copy one log "This option not move the folder only files"
 ```
-./check_logs -move -keep /Data/mylog.xz.aes -out-path /Backup/
+./check_logs -move -keep -in /Data/mylog.xz.aes -out-path /Backup/
 ```
 
 #### Copy logs "This option not move the folder only files"
