@@ -181,7 +181,7 @@ cat mylog.xz.aes | sha256sum -c mylog.xz.aes.sha256
 ./check_logs -move -keep -in-path /Data/ -out-path /Backup/
 ```
 
-# Script Exemple "Backup in Folder": 
+# Script Exemple "Backup in Folder" : 
 
 ```
 #!/bin/bash
