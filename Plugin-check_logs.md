@@ -243,4 +243,8 @@ After this now plugin work and you have possibility to compile from source.
 
 # On Nagios - NRPE :
 
+With visudo
+
+```nagios ALL=NOPASSWD: /usr/local/nagios/libexec/check_cpu```
+
 This plugin need a root access for "/var/log" or correct access for work on logs with rsyslog.
