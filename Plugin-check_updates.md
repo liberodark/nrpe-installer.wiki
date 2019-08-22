@@ -57,6 +57,6 @@ This plugin need a root access for work correctly.
 
 # Troubleshooting :
 
-This plugin work great on PackageKit 1.10.0
+This plugin work great on PackageKit 1.1.10
 
 On Debian 8 & 9 is not working great no use for make updates.
