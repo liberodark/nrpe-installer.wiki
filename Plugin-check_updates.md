@@ -34,6 +34,13 @@ sudo yum install PackageKit -y
 sudo systemctl enable --now packagekit
 ```
 
+# For Fedora 29 need to install : 
+
+```
+sudo dnf install PackageKit -y
+sudo systemctl enable --now packagekit
+```
+
 # For Debian 9 need to install : 
 
 ```
