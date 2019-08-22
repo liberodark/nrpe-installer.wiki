@@ -41,7 +41,7 @@ sudo dnf install PackageKit -y
 sudo systemctl enable --now packagekit
 ```
 
-# For Debian 9 need to install : 
+# For Debian 10 need to install : 
 
 ```
 sudo apt install packagekit -y
@@ -54,3 +54,9 @@ With `visudo`
 `nagios ALL=NOPASSWD: /usr/local/nagios/libexec/check_updates`
 
 This plugin need a root access for work correctly.
+
+# Troubleshooting :
+
+This plugin work great on PackageKit 1.10.0
+
+On Debian 8 & 9 is not working great no use for make updates.
