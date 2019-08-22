@@ -243,7 +243,7 @@ After this now plugin work and you have possibility to compile from source.
 
 # On Nagios - NRPE :
 
-With visudo
+With `visudo`
 
 ```nagios ALL=NOPASSWD: /usr/local/nagios/libexec/check_logs```
 
