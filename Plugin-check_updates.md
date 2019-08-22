@@ -46,3 +46,11 @@ sudo systemctl enable --now packagekit
 ```
 sudo apt install packagekit -y
 ```
+
+# On Nagios - NRPE :
+
+With `visudo`
+
+`nagios ALL=NOPASSWD: /usr/local/nagios/libexec/check_updates`
+
+This plugin need a root access for work correctly.
