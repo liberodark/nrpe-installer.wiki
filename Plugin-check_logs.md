@@ -212,6 +212,23 @@ systemctl restart rsyslog
 systemctl restart rsyslog
 ```
 
+# Script Exemple "Move to temp & Backup" : 
+
+```
+mkdir /tmp/logs/
+mv /Data/*.log /tmp/logs/
+systemctl restart rsyslog
+
+#!/bin/bash
+./check_logs -threads 4 \
+             -lock /Backup/file.lock \
+             -encrypt mypassword \
+             -in-path /logs/ \
+             -out-path /Backup/ \
+             -then -check -in-path /Backup/ \
+             -then -clean 1y -in-path /Backup/
+```
+
 # For Centos 7 need to install : 
 
 https://centos.pkgs.org/7/okey-x86_64/crypto-policies-20170816-1.git2618a6c.el7.noarch.rpm.html
