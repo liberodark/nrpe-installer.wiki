@@ -27,7 +27,7 @@ Usage: ./check_updates [-w <warn_treshold>] [-c <crit_treshold>] [-security-upda
 ./check_updates -update -y
 ```
 
-# For Centos 7 need to install : 
+# For Centos 7 / 8 need to install : 
 
 ```
 sudo yum install PackageKit -y
