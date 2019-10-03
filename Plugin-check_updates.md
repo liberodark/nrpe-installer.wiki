@@ -60,3 +60,7 @@ This plugin need a root access for work correctly.
 This plugin recommends using PackageKit 1.1.10 or later.
 
 On Debian 8 & 9 is not working great no use for make updates.
+
+NRPE Socket timeout after 10 seconds :
+
+https://support.nagios.com/kb/article/nrpe-check_nrpe-socket-timeout-after-n-seconds-617.html
