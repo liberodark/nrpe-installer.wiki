@@ -63,6 +63,6 @@ On Debian 8 & 9 is not working great no use for make updates.
 
 #### NRPE Socket timeout after 10 seconds :
 
-Is recomended to use : ```$USER1$/check_nrpe -H $HOSTADDRESS$  -t 60 -c update -a $ARG1$ $ARG2$```
+Is recomended to use : 
 
-https://support.nagios.com/kb/article/nrpe-check_nrpe-socket-timeout-after-n-seconds-617.html
+```$USER1$/check_nrpe -H $HOSTADDRESS$  -t 60 -c update -a $ARG1$ $ARG2$```
