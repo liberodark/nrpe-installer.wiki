@@ -286,11 +286,6 @@ $ModLoad imjournal # provides access to the systemd journal
 $ModLoad imudp
 $UDPServerRun 514
 
-# Provides TCP syslog reception
-$ModLoad imtcp
-$InputTCPServerRun 514
-
-
 #### GLOBAL DIRECTIVES ####
 
 # Where to place auxiliary files
