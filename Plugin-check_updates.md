@@ -63,6 +63,12 @@ On Debian 8 & 9 is not working great no use for make updates.
 
 #### NRPE Socket timeout after 10 seconds :
 
-Is recomended to use : 
+Is recommended to use : 
 
 ```$USER1$/check_nrpe -H $HOSTADDRESS$  -t 60 -c update -a $ARG1$ $ARG2$```
+
+#### Fails update after upgrade :
+
+Is recommended to remove : 
+
+```yum remove -y yum-plugin-fastestmirror```
