@@ -71,4 +71,4 @@ Is recommended to use :
 
 Is recommended to remove : 
 
-```yum remove -y yum-plugin-fastestmirror```
+```rpm -e --nodeps yum-plugin-fastestmirror```
