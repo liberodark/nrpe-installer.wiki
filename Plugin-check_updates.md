@@ -69,6 +69,6 @@ Is recommended to use :
 
 #### Fails update after upgrade :
 
-Is recommended to remove : 
+Is recommended to change enabled=1 to enabled=0 : 
 
-```rpm -e --nodeps yum-plugin-fastestmirror```
+```/etc/yum/pluginconf.d/fastestmirror.conf```
