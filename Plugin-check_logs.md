@@ -338,9 +338,8 @@ cron.*                                                  /Data/cron
 # Save boot messages also to boot.log
 local7.*                                                /Data/boot.log
 
-#
-# Set the default permissions for all log files.
-#
+#### PERMISSIONS ####
+
 $FileOwner root
 $FileGroup MY_LDAP_GROUP
 $FileCreateMode 0640
