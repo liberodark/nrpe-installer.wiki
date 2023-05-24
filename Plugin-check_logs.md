@@ -181,7 +181,7 @@ cat mylog.xz.aes | sha256sum -c mylog.xz.aes.sha256
 ./check_logs -move -keep -in-path /Data/ -out-path /Backup/
 ```
 
-# Script Exemple "Backup in Folder" : 
+# Script Example "Backup in Folder" : 
 
 ```
 #!/bin/bash
@@ -196,7 +196,7 @@ cat mylog.xz.aes | sha256sum -c mylog.xz.aes.sha256
 systemctl restart rsyslog
 ```
 
-# Script Exemple "Backup & move on Folder" : 
+# Script Example "Backup & move on Folder" : 
 
 ```
 #!/bin/bash
@@ -212,7 +212,7 @@ systemctl restart rsyslog
 systemctl restart rsyslog
 ```
 
-# Script Exemple "Move to temp & Backup" : 
+# Script Example "Move to temp & Backup" : 
 
 ```
 mkdir /tmp/logs/
@@ -227,6 +227,20 @@ systemctl restart rsyslog
              -out-path /Backup/ \
              -then -check -in-path /Backup/ \
              -then -clean 1y -in-path /Backup/
+```
+
+# Script Example "Check Integrity" : 
+
+```
+#!/bin/bash
+if [ -d /Backup ]; then
+                echo "Checking files"
+
+                for file in /Backup/*.aes; do
+                        echo "Checksum $file"
+            cat "$file" | sha256sum -c "$file".sha256 || exit
+                done
+fi
 ```
 
 # For Centos 7 need to install : 
