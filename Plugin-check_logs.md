@@ -233,13 +233,14 @@ systemctl restart rsyslog
 
 ```
 #!/bin/bash
-if [ -d /Backup ]; then
-                echo "Checking files"
 
-                for file in /Backup/*.aes; do
-                        echo "Checksum $file"
-            cat "$file" | sha256sum -c "$file".sha256 || exit
-                done
+if [ -d /Backup ]; then
+    echo "Checking files"
+
+    for file in /Backup/*.aes; do
+        echo "Checksum $file"
+        cat "$file" | sha256sum -c "$file".sha256 || exit
+    done
 fi
 ```
 
