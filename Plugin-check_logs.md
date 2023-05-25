@@ -215,11 +215,11 @@ systemctl restart rsyslog
 # Script Example "Move to temp & Backup" : 
 
 ```
+#!/bin/bash
 mkdir /tmp/logs/
 mv /Data/*.log /tmp/logs/
 systemctl restart rsyslog
 
-#!/bin/bash
 ./check_logs -threads 4 \
              -lock /Backup/file.lock \
              -encrypt mypassword \
